@@ -32,3 +32,6 @@ The Story Mode uses a memory trail; photos appear only when uploaded, and openin
 
 ## Casino refresh
 Games expand in the arcade rather than using dialogs. The cash balance is fictional, locally stored, and resettable; there are no real deposits or withdrawals. Blackjack deals cards sequentially, supports one split of equal ranks, one-card-only split aces, double on two-card hands, and dealer stands on 17; split 21 pays even money. European roulette has 37 pockets, straight-up and outside bets, and an animated wheel whose selected pocket aligns with the ball. Russian roulette uses an original decorative Western cartoon prop as part of a non-graphic chance game. Pixel Memory registers a pointer-down exactly once, with keyboard activation as a separate path. The Death Note background is a Light Yagami still from https://www.imdb.com/title/tt0990611/mediaviewer/rm2498827264/ ; rights belong to the respective owners.
+
+## Scene refinements
+The hero artwork remains viewport-fixed, while the interests backdrop crossfades over its extended lower edge. Story Mode uses the original connected trail with Travel, Career and Life categories. The Death Note background is a finale still of Light Yagami laughing, sourced from https://www.distractify.com/p/worst-tv-series-finales-of-all-time (artwork belongs to the respective rights holders).

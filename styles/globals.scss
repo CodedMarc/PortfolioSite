@@ -37,6 +37,7 @@ a {
 }
 
 #index {
+  --hero-scene-blend: clamp(105px, 13vw, 180px);
   background: rgb(197,53,216);
   background: -moz-linear-gradient(360deg, rgba(197,53,216,1) 0%, rgba(65,28,142,1) 80%, rgba(197,53,216,1) 100%);
   background: -webkit-linear-gradient(360deg, rgba(197,53,216,1) 0%, rgba(65,28,142,1) 80%, rgba(197,53,216,1) 100%);
@@ -118,4 +119,4 @@ a {
 
 
 
-#hero-world {position:relative;isolation:isolate;clip-path:inset(0);overflow:hidden;}
+#hero-world {position:relative;isolation:isolate;clip-path:inset(0);overflow:hidden;padding-bottom:var(--hero-scene-blend);}

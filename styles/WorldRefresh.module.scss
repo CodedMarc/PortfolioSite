@@ -44,7 +44,7 @@
 .memoryDetail h3{font-family:$heading3;font-size:2.6rem;line-height:1.1;margin:.5rem 0 1rem;}
 .memoryDetail p{font-size:1.1rem;line-height:1.65;white-space:pre-wrap;}
 .noteSection{position:relative;isolation:isolate;overflow:hidden;min-height:520px;background:#25151e;color:#fff;}
-.noteArt{position:absolute;inset:0;background:url('../public/assets/light-yagami.jpg') center right/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 45%);opacity:.75;z-index:-1;}
+.noteArt{position:absolute;inset:0;background:url('../public/assets/light-finale.jpg') center center/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 42%);opacity:.9;z-index:-1;}
 .noteSection::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#25151ef5 0%,#25151e5e 55%,#100b13 100%);z-index:-1;}
 .closedBook{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:1.5rem 1.1rem;background:linear-gradient(90deg,#18141c 0 8%,#3d343d 9%,#17131a 12%,#120e17 100%);border:2px solid #63556f;width:190px;height:266px;box-shadow:7px 6px #c8bcb2,13px 10px #1a1021;transform:rotate(-3deg);color:white;text-align:left;transition:transform .2s;}
 .closedBook:hover{transform:rotate(0deg) translateY(-5px);}
@@ -136,7 +136,7 @@
  .memoryStop{min-height:110px;}
  .memoryPhoto{height:180px;}
  .memoryCaption{padding:.8rem 1rem;}
- .noteArt{background-position:58% 30%;mask-image:linear-gradient(90deg,transparent,#000 35%);}
+ .noteArt{background-position:42% center;mask-image:linear-gradient(90deg,transparent,#000 35%);}
  .noteSection::after{background:linear-gradient(90deg,#25151eb3,#25151e24);}
  .openBook{min-height:300px;grid-template-columns:1fr;}
  .paper{padding:1.5rem 1rem 1rem;min-height:130px;box-shadow:none;}
@@ -188,10 +188,12 @@
 @media(max-width:700px){.animeArt{width:100%;background-position:62% 38%;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 95%,transparent);opacity:.77;}}
 
 /* One continuous interests scene; art at the start, flowers at the exit. */
-.interestsUnified{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(180deg,#aa48ce 0%,#4a294f 8%,#201923 25%,#18131e 85%,#49255d 100%);scroll-margin-top:66px;}
-.interestArtwork{position:absolute;z-index:-1;inset:0 0 auto auto;width:min(75%,850px);height:clamp(320px,46vw,510px);background-repeat:no-repeat;background-position:center 35%;background-size:cover;mask-image:linear-gradient(90deg,transparent 0%,#000 36%,#000 100%);pointer-events:none;}
+.interestsUnified{position:relative;isolation:isolate;overflow:hidden;color:#fff;margin-top:calc(-1 * var(--hero-scene-blend));padding-top:var(--hero-scene-blend);scroll-margin-top:66px;}
+/* Fade the entire next scene over the extended, fixed hero layer. The blend ends before the hero is clipped. */
+.interestBackdrop{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#4a294f 0%,#201923 32%,#18131e 85%,#49255d 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--hero-scene-blend));mask-image:linear-gradient(to bottom,transparent 0,#000 var(--hero-scene-blend));}
+.interestArtwork{position:absolute;z-index:-1;inset:0 0 auto auto;width:min(75%,850px);height:calc(clamp(320px,46vw,510px) + var(--hero-scene-blend));background-repeat:no-repeat;background-position:center 35%;background-size:cover;mask-image:linear-gradient(90deg,transparent 0%,#000 36%,#000 100%);pointer-events:none;}
 .interestArtwork::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,#201923 100%);}
-.unifiedTrail{width:min(1060px,calc(100% - 3rem));margin:auto;padding:clamp(3rem,7vw,5rem) 0 clamp(130px,18vw,230px);display:flex;flex-direction:column;position:relative;}
+.unifiedTrail{width:min(1060px,calc(100% - 3rem));margin:auto;padding:clamp(1rem,3vw,2rem) 0 clamp(130px,18vw,230px);display:flex;flex-direction:column;position:relative;}
 .interestEntry{width:min(100%,620px);padding:1.45rem 0;border-bottom:2px solid #a46c8e66;text-shadow:2px 2px #180d25;}
 .interestEntry:first-child{padding-bottom:2.2rem;min-height:235px;}
 .interestEntry:last-child{border:0;}
@@ -201,10 +203,14 @@
 .interestEntry img{display:block;max-width:100%;max-height:220px;margin-top:1rem;object-fit:contain;}
 .interestEntry a{display:inline-block;color:#ffe1a1;font-size:1.3rem;text-decoration:underline;text-underline-offset:4px;margin-top:.6rem;}
 .lilyCanvas{pointer-events:auto;touch-action:pan-y;cursor:crosshair;}
-.chapterMenu{max-width:650px;margin:0 auto;display:grid;gap:.9rem;padding:1.25rem;background:#1b102f;border:4px solid #cfa6d6;box-shadow:7px 7px #100a20;}
-.chapterOption{display:flex;align-items:center;gap:1rem;text-align:left;padding:1rem 1.1rem;background:#462c65;color:#ffe9b6;border:3px solid #775591;min-height:76px;cursor:pointer;}
-.chapterOption strong{font:clamp(1.6rem,3vw,2.25rem) $heading2;color:#fff;text-shadow:3px 3px #1b102f}.chapterArrow{font-size:1.65rem;color:#fbd77f;opacity:0}.chapterOption>span:last-child{margin-left:auto;font-size:1.25rem;white-space:nowrap;}
-.chapterOption:hover,.chapterOption:focus-visible{background:#704990;border-color:#ffd87a;outline:none}.chapterOption:hover .chapterArrow,.chapterOption:focus-visible .chapterArrow{opacity:1}
 .chapterBar{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap}.chapterBar button{background:#ffdc84;color:#302044;border:3px solid #6e4f80;padding:.5rem .8rem;font-size:1.45rem;cursor:pointer}.chapterBar h3{font:1.5rem $heading2;color:#fff;text-shadow:3px 3px #160c24}
-.chapterMemories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.25rem;max-width:800px;margin:auto}.chapterMemories article{min-width:0}.chapterMemories .memoryStop{height:100%}
-@media(max-width:700px){.unifiedTrail{width:calc(100% - 2rem);padding-top:2rem}.interestArtwork{width:100%;height:370px;opacity:.85;background-position:65% 38%;mask-image:linear-gradient(90deg,transparent,#000 30%)}.interestEntry:first-child{min-height:215px}.interestEntry h3{max-width:88%}.chapterMenu{padding:.75rem}.chapterOption{padding:.8rem .55rem;gap:.45rem}.chapterOption strong{font-size:1.15rem}.chapterOption>span:last-child{font-size:1rem}}
+/* The original branching trail is shared by categories and their individual memories. */
+.route .memoryStop{height:100%;cursor:pointer;}
+.categoryRoute .stop:last-child:nth-child(odd){margin-bottom:12px;}
+.categoryRoute .memoryCaption h3{margin:.45rem 0 .65rem;}
+.categoryRoute .readMemory{font-size:1.1rem;}
+.route[data-single="true"]{max-width:500px;grid-template-columns:1fr;padding-left:1.7rem;}
+.route[data-single="true"]::before{left:4px;transform:none;}
+.route[data-single="true"] .routeMark{left:-1.7rem;right:auto;width:1.7rem;}
+.route[data-single="true"] .routeMark span{left:0;right:auto;}
+@media(max-width:700px){.unifiedTrail{width:calc(100% - 2rem);padding-top:.5rem}.interestArtwork{width:100%;height:calc(370px + var(--hero-scene-blend));opacity:.85;background-position:65% 38%;mask-image:linear-gradient(90deg,transparent,#000 30%)}.interestEntry:first-child{min-height:215px}.interestEntry h3{max-width:88%}}

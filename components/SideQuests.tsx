@@ -18,7 +18,7 @@ export default function SideQuests({room}:{room:Interest[]}){
  const anime=room.find(x=>x.label.toLowerCase().includes('anime'))||room.find(x=>x.image==='/assets/kaneki.jpg');
  const items=[...(anime?[anime]:[]),...room.filter(x=>x!==anime&&!x.label.toLowerCase().includes('team'))];
  return <section className={styles.interestsUnified} id="sidequests" aria-label="Interests">
- {anime?.image&&<div className={styles.interestArtwork} aria-hidden="true" style={{backgroundImage:'url("'+anime.image+'")'}}/>}
+ <div className={styles.interestBackdrop} aria-hidden="true">{anime?.image&&<div className={styles.interestArtwork} aria-hidden="true" style={{backgroundImage:'url("'+anime.image+'")'}}/>}</div>
  <div className={styles.unifiedTrail}>{items.map(item=><article key={item.label} className={styles.interestEntry}>
  <span>{item.label}</span><h3>{item.title.replace(' — Roy Woods',' by Roy Woods')}</h3>
  {item.quip&&<p>{item.quip}</p>}
