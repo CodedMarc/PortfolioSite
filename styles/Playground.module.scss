@@ -118,3 +118,28 @@
 @keyframes wings {50% {transform:scaleY(.35);}}
 @media(max-width:660px){.world .section{padding-block:3.5rem;}.world :global(.world-scenery){object-fit:fill;}.sportsRow{grid-template-columns:1fr;}.workbench{padding:1rem;}.bug{animation-duration:16s;}}
 @media(prefers-reduced-motion:reduce){.bugField{display:none;}}
+
+/* The worlds sit behind readable, translucent dialogue rather than solid cards. */
+.world .dialogue, .world .poll, .world .memory { background: rgba(31,19,40,.76); border-color:#a983b7; box-shadow: 5px 5px 0 #28151d80, inset 0 0 0 3px #dcb1f820; }
+.world .heading { text-shadow: 3px 3px #28151d, 0 0 24px #dc7f9f55; }
+.world .storyText, .world .gameIntro { text-shadow: 1px 2px #211629; }
+.world .workbench, .world .shelf { background: rgba(31,19,40,.76); }
+.world .option { background: rgba(51,38,79,.8); }
+.world .option:nth-child(2) { background: rgba(66,38,50,.8); }
+.world .option.selected { border-color: $yellow; }
+.footer { padding:.4rem 1rem; background:#2b1a31; color:#d2b6dd; font-size:.85rem; }
+@media(max-width:660px) {
+  .world :global(.world-scenery) { object-fit:cover; }
+  .world .section { padding-block: 4.25rem 3.25rem; }
+  .world .dialogue, .world .poll, .world .memory { padding:1rem; }
+  .world .heading { font-size:clamp(1.15rem,5vw,1.6rem); }
+  .world .storyText { min-height: 8.5rem; }
+}
+
+.equalizer { position:absolute; bottom:2px; left:3px; display:flex; gap:2px; align-items:flex-end; height:12px; }
+.equalizer em { background:#f6e05e; width:2px; height:10px; transform-origin:bottom; animation:meter .7s steps(4) infinite alternate; }
+.equalizer em:nth-child(2){animation-delay:-.3s}.equalizer em:nth-child(3){animation-delay:-.6s}.equalizer em:nth-child(4){animation-delay:-.1s}
+@keyframes meter {0%{transform:scaleY(.2)}100%{transform:scaleY(1)}}
+.sportsRow h3 { border-left:3px solid; padding-left:.55rem; }
+.sportsRow h3.warriors{border-color:#edc54e;color:#f8e4a9}.sportsRow h3.spurs{border-color:#b8b8c5;color:#e1e0e5}
+.sportsRow h3.cowboys{border-color:#8da9d9;color:#cad9f3}.sportsRow h3.bills{border-color:#e77786;color:#f6c9d0}

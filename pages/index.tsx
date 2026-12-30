@@ -16,9 +16,9 @@ const Home: NextPage = () => (
       <Hero />
       <StoryMode />
       <Projects />
-      <SideQuests />
       <WouldYouRather />
       <PixelChallenge />
+      <SideQuests />
     </main>
     <Bugs />
     <footer className={styles.footer}>
