@@ -1,11 +1,12 @@
-import React from 'react'
+import styles from '../styles/Playground.module.scss';
 
-const Footer = () => {
-  return (
-    <footer style={{textAlign: 'center'}}>
-      Copyright © {new Date().getFullYear()} CodedMarc
-    </footer>
-  )
-}
+const Footer = () => (
+  <footer className={styles.footer}>
+    <div className={styles.footerInner}>
+      <span>© {new Date().getFullYear()} CodedMarc</span>
+      <a href="https://github.com/CodedMarc" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </footer>
+);
 
-export default Footer
+export default Footer;

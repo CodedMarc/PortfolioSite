@@ -16,3 +16,29 @@ Lastly, I wanted to add some chill, relaxing lofi background music that could be
 ## Tech Stack
 
 **Client:** Next.js, React Hooks, ChakraUI, SCSS
+
+
+## Interactive portfolio
+
+The hero and original animated background are retained. Story Mode now uses a
+keyboard-accessible, optional RPG dialogue, and the Side Quest includes three
+anonymous browser-based Would You Rather polls. The older Projects and Contact
+components remain in the repository but are not rendered.
+
+### Enable real voting
+
+1. Create a Redis database with a REST endpoint and token (e.g. Upstash Redis).
+2. Copy `.env.example` into `.env.local` and enter the two server-only credentials.
+3. Set those same variables in your Next.js hosting provider's environment and
+   redeploy. The deployment must support Next.js API routes and Node.js 18+.
+4. Use a different `POLL_REDIS_PREFIX` for preview deployments.
+
+Votes persist in Redis, with a single atomic operation preventing repeat votes
+from the same random browser cookie. Results are returned only after voting.
+This is casual polling, not identity verification; clearing cookies or using a
+different browser permits another vote. No IP, name, or email is stored in the
+poll database. When the database is not configured or unavailable, the UI
+shows an unavailable message rather than fake data.
+
+Run `npm run dev` to preview the site; run `node --test tests/polls.test.cjs`
+to check the poll helpers and storage request/response handling.
