@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import StoryMode from '../components/StoryMode';
 import WouldYouRather from '../components/WouldYouRather';
-import PixelChallenge from '../components/PixelChallenge';
+import CaveBugs from '../components/CaveBugs';
 import styles from '../styles/Playground.module.scss';
 
 const Home: NextPage = () => (
@@ -11,15 +11,16 @@ const Home: NextPage = () => (
     <Navbar />
     <main>
       <Hero />
-      <StoryMode />
-      <WouldYouRather />
-      <PixelChallenge />
+      <div className={styles.underground}>
+        <div className={styles.surfaceEdge} aria-hidden="true" />
+        <StoryMode />
+        <div className={styles.deepCave}>
+          <CaveBugs />
+          <WouldYouRather />
+        </div>
+      </div>
     </main>
-    <footer className={styles.footer}>
-      <span>CodedMarc © {new Date().getFullYear()}</span>
-      <a href="https://github.com/CodedMarc">GitHub ↗</a>
-      <a href="#Hero">Back to top ↑</a>
-    </footer>
+    <footer className={styles.footer}>CodedMarc</footer>
   </div>
 );
 export default Home;
