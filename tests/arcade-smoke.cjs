@@ -16,6 +16,7 @@ const assert=require('node:assert/strict');
  await page.getByRole('button',{name:/Pixel Memory Repeat/}).click();
  await page.getByRole('button',{name:'Start game'}).click();
  for(let round=1;round<=3;round++){
+  await page.getByText("Watch the pattern…",{exact:true}).waitFor();
   const sequence=[];
   for(let i=0;i<round;i++){await page.locator('button[data-lit="true"]').waitFor({timeout:5000});sequence.push(await page.locator('button[data-lit="true"]').getAttribute('aria-label'));await page.locator('button[data-lit="true"]').waitFor({state:'hidden',timeout:5000});}
   await page.getByText('Your turn',{exact:false}).waitFor();
