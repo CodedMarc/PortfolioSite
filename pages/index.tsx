@@ -3,6 +3,9 @@ import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import StoryMode from '../components/StoryMode';
 import WouldYouRather from '../components/WouldYouRather';
+import Projects from '../components/Projects';
+import SideQuests from '../components/SideQuests';
+import Bugs from '../components/Bugs';
 import PixelChallenge from '../components/PixelChallenge';
 import styles from '../styles/Playground.module.scss';
 
@@ -12,14 +15,16 @@ const Home: NextPage = () => (
     <main>
       <Hero />
       <StoryMode />
+      <Projects />
+      <SideQuests />
       <WouldYouRather />
       <PixelChallenge />
     </main>
+    <Bugs />
     <footer className={styles.footer}>
-      <span>CodedMarc © {new Date().getFullYear()}</span>
-      <a href="https://github.com/CodedMarc">GitHub ↗</a>
-      <a href="#Hero">Back to top ↑</a>
+      <span>© {new Date().getFullYear()} CodedMarc</span>
     </footer>
   </div>
 );
 export default Home;
+

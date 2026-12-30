@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Scenery from './Scenery';
 import styles from '../styles/Playground.module.scss';
 
 const sequence = [0, 2, 1, 3, 0, 3, 2, 2, 1, 0, 1, 3];
@@ -30,7 +31,9 @@ export default function PixelChallenge() {
     } else setStep(s => s + 1);
   }
   return (
-    <section id="challenge" className={styles.section} aria-labelledby="challenge-title">
+    <section id="challenge" className={styles.world+" "+styles.arcade} aria-labelledby="challenge-title">
+      <Scenery scene="arcade" />
+      <div className={styles.section}>
       <h2 className={styles.heading} id="challenge-title">Pixel Memory</h2>
       <div className={styles.memory}>
         <div>
@@ -42,6 +45,8 @@ export default function PixelChallenge() {
           {symbols.map((symbol,i) => <button type="button" key={symbol} aria-label={names[i] + (lit === i ? ', lit' : '')} disabled={phase !== 'play'} onClick={() => choose(i)} className={styles.tile + ' ' + (lit === i ? styles.lit : '')}>{symbol}</button>)}
         </div>
       </div>
+      </div>
     </section>
   );
 }
+
