@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import pixelme from '../public/assets/pixelme.svg';
 import styles from '../styles/Playground.module.scss';
 
 const chapters = [
   { year: '2014', title: 'The first adventure', text: 'My journey started with Minecraft. I was building server plugins for fun, and learning that I could make the games I loved do something new.' },
   { year: '2019', title: 'Choosing my path', text: 'After exploring iOS development and teaching myself to code, I decided to pursue software engineering and specialize in full stack web development.' },
   { year: 'Next chapter', title: 'Building with others', text: 'At Codesmith, I built full stack applications, helped launch an open source product, and worked alongside talented engineers.' },
-  { year: 'Today', title: 'Still leveling up', text: 'From contributing to open source and mentoring engineers to building new products, I am always looking for the next interesting problem to solve.' },
+  { year: 'Professional journey', title: 'Turning passion into a career', text: 'I have spent five years as a software engineer working for AT&T, turning my passion for building things into a professional career.' },
+  { year: 'Today', title: 'Still leveling up', text: 'From contributing to open source and mentoring engineers to building my own products, I am always looking for the next interesting problem to solve.' },
 ];
 
 export default function StoryMode() {
@@ -43,11 +45,10 @@ export default function StoryMode() {
   }
   return (
     <section id="story" className={styles.section} aria-labelledby="story-title">
-      <div className={styles.kicker}>MY JOURNEY</div>
       <h2 id="story-title" className={styles.heading}>Story Mode</h2>
       <div className={styles.storyGrid}>
         <div className={styles.character}>
-          <Image src="/assets/pixelme.png" alt="Pixel portrait of Marc Doran" width={280} height={280} objectFit="contain" />
+          <Image src={pixelme} unoptimized={true} alt="Pixel portrait of Marc Doran" width={280} height={280} objectFit="contain" />
           <span>Marc Doran</span>
         </div>
         <div className={styles.dialogue}>
@@ -64,7 +65,7 @@ export default function StoryMode() {
           </div>
         </div>
       </div>
-      <a className={styles.skip} href="#playground">Skip to the playground ↓</a>
+      <a className={styles.skip} href="#playground">Descend deeper ↓</a>
     </section>
   );
 }
