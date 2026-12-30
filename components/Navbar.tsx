@@ -1,40 +1,19 @@
-import { 
-  Flex,
-  Box,
-  Text,
-  Button,
-  Stack,
-  useColorMode,
+import { useEffect, useState } from 'react';
+import styles from '../styles/Playground.module.scss';
+import home from '../styles/Home.module.scss';
 
-} from '@chakra-ui/react';
-import { MoonIcon, SunIcon } from '@chakra-ui/icons';
-import styles from '../styles/Home.module.scss';
-
-const Navbar = () => {
-  return (
-    <Box zIndex={'10'} position='fixed' w='100%' top='0' px={{base: '1%', md: '9%'}} bg='rgba(0,0,0,0)'>
-    <Flex h={16} alignItems={'center'} justifyContent={'space-between'}>
-      {/* <Flex alignItems='center' justify='center' maxW='80px'>
-        <Image src={pixelme} alt='Pixel Portrait of Marc Doran'/>
-      </Flex> */}
-      <Flex justify={'space-between'} align='center'>
-        {/* <Box>
-          <Flex border='2px' borderColor='white' borderRadius={'100%'} overflow='hidden' maxW={16} justify='center' align='center'>
-            <Image src={pixelme} alt='Pixel Portrait of Marc Doran' />
-          </Flex>
-        </Box> */}
-          <Text ml='20px' className={styles.NavTitle} color='yellow.300' fontWeight={800}>CodedMarc</Text>
-      </Flex>
-      {/* <Flex alignItems={'center'}>
-        <Stack direction={'row'} spacing={7}>
-          <Button bg='white' color='black' onClick={toggleColorMode}>
-            {colorMode === 'light' ? <MoonIcon /> : <SunIcon />}
-          </Button>
-        </Stack>
-      </Flex> */}
-    </Flex>
-  </Box>
-  )
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 70);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  return <header className={styles.nav + (scrolled ? ' ' + styles.navScrolled : '')}>
+    <span className={home.NavTitle + ' ' + styles.brand}>CodedMarc</span>
+    <nav aria-label="Main navigation" className={styles.navLinks}>
+      <a href="#story">Story</a><a href="#playground">Play</a>
+    </nav>
+  </header>;
 }
-
-export default Navbar
