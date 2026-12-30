@@ -44,7 +44,7 @@
 .memoryDetail h3{font-family:$heading3;font-size:2.6rem;line-height:1.1;margin:.5rem 0 1rem;}
 .memoryDetail p{font-size:1.1rem;line-height:1.65;white-space:pre-wrap;}
 .noteSection{position:relative;isolation:isolate;overflow:hidden;min-height:520px;background:#25151e;color:#fff;}
-.noteArt{position:absolute;inset:0;background:url('../public/assets/light-ryuk.jpg') center right/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 45%);opacity:.75;z-index:-1;}
+.noteArt{position:absolute;inset:0;background:url('../public/assets/light-yagami.jpg') center right/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 45%);opacity:.75;z-index:-1;}
 .noteSection::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#25151ef5 0%,#25151e5e 55%,#100b13 100%);z-index:-1;}
 .closedBook{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:1.5rem 1.1rem;background:linear-gradient(90deg,#18141c 0 8%,#3d343d 9%,#17131a 12%,#120e17 100%);border:2px solid #63556f;width:190px;height:266px;box-shadow:7px 6px #c8bcb2,13px 10px #1a1021;transform:rotate(-3deg);color:white;text-align:left;transition:transform .2s;}
 .closedBook:hover{transform:rotate(0deg) translateY(-5px);}
@@ -163,3 +163,22 @@
  .openBook[data-compose="true"] .paper:first-child{display:none;}
  .openBook[data-compose="true"] .paper+.paper{padding:1.5rem 1rem;box-shadow:none;}
 }
+/* The interests continue the hero palette, while the anime scene has its own lighting. */
+.interests{position:relative;background:linear-gradient(180deg,#9e3aca 0%,#b84ec9 45%,#75439e 100%);color:#fff;isolation:isolate;scroll-margin-top:66px;}
+.interests::before{content:'';position:absolute;inset:-100px 0 0;z-index:-1;background:linear-gradient(180deg,transparent,#a943cc 34%,#ab48c790 70%,#75439e),url('../public/assets/pixelbg.gif') center bottom/cover;opacity:.45;pointer-events:none;}
+.interestTrail{width:min(1080px,calc(100% - 3rem));margin:auto;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:2.5rem;padding:3.3rem 0 4.5rem;}
+.interestTrail article{position:relative;padding:.25rem 0 1rem;text-shadow:2px 2px #4b2467;border-bottom:3px solid #f0b5e1;}
+.interestTrail article>span,.animeCopy>span{font-family:$heading3;color:#ffe1a1;letter-spacing:1px;font-size:1.45rem;}
+.interestTrail h3{font-size:clamp(1.35rem,2.7vw,2.1rem);font-weight:800;line-height:1.2;margin:.65rem 0;color:#fff;}
+.interestTrail p{font-size:1rem;color:#ffe9fa;margin:.5rem 0;}.interestTrail img{display:block;width:100%;max-height:180px;object-fit:cover;}
+.interestTrail a{display:inline-block;font-family:$heading3;font-size:1.25rem;color:#fff1a8;text-decoration:underline;text-underline-offset:4px;margin-top:.45rem;}
+.animeScene{position:relative;min-height:460px;background:#16121c;color:#fff;isolation:isolate;overflow:hidden;}
+.animeArt{position:absolute;inset:0;background-size:auto 110%;background-repeat:no-repeat;background-position:82% 38%;mask-image:linear-gradient(90deg,transparent 20%,#000 55%);z-index:-2;}
+.animeScene::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#16121c 0%,#16121ccc 34%,transparent 70%),linear-gradient(180deg,#16121c40,transparent 60%,#16121c 100%);}
+.animeCopy{position:relative;width:min(1060px,calc(100% - 3rem));box-sizing:border-box;margin:auto;padding:3.5rem 0 8rem;}
+.animeCopy>span{color:#e3958f;}.animeNames{display:flex;flex-direction:column;gap:.4rem;margin:1rem 0;}
+.animeNames h3{font-family:$heading3;font-size:clamp(1.8rem,4vw,3.25rem);line-height:1.1;text-shadow:3px 2px #08080d;}
+.animeCopy p{max-width:370px;color:#ebc8c4;}
+.lilyCanvas{position:absolute;bottom:0;left:0;width:100%;height:clamp(100px,14vw,190px);pointer-events:none;z-index:2;object-fit:cover;}
+.memoryTile{touch-action:none;-webkit-tap-highlight-color:transparent;}.memoryTile:not(:disabled):active{transform:none;}.memoryTile[data-lit="true"]{transform:scale(.96)!important;}
+@media(max-width:700px){.interestTrail{grid-template-columns:1fr;gap:1.1rem;padding:2rem 0 3rem;width:calc(100% - 2rem);}.interestTrail article{padding:.2rem 0 .8rem;}.animeArt{background-size:auto 100%;background-position:75% 30%;mask-image:linear-gradient(90deg,transparent 0%,#000 55%);opacity:.8;}.animeScene::after{background:linear-gradient(90deg,#16121cbb 0%,#16121c33 70%),linear-gradient(180deg,#16121c66,transparent 55%,#16121c 100%);}.animeCopy{width:calc(100% - 2rem);padding:3rem 0 7rem;}}

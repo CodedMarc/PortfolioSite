@@ -11,9 +11,8 @@ export const defaults:Content={
  room:[
  {label:'Last movie watched',title:'Dune 3',quip:'Mentally still on Arrakis.'},
  {label:'Currently playing',title:'GTA VI',quip:''},
- {label:'My teams',title:'Warriors · Spurs',detail:'NFL: Dallas Cowboys · Buffalo Bills',quip:''},
- {label:'Favorite anime',title:'Death Note · Tokyo Ghoul · Solo Leveling',quip:'A perfectly normal collection of protagonists.',image:'/assets/kaneki.jpg'},
- {label:'In rotation',title:'She Knows About Me — Roy Woods',quip:'A 2016 throwback.'}],
+ {label:'Favorite anime',title:'Death Note · Tokyo Ghoul · Solo Leveling · Attack on Titan',quip:'A perfectly normal collection of protagonists.',image:'/assets/kaneki.jpg'},
+ {label:'In rotation',title:'She Knows About Me by Roy Woods',quip:'A 2016 throwback.'}],
  polls:[
  {id:'song-movies-v3',choices:['One song for the rest of your life','Ten movies for the rest of your life']},
  {id:'million-v3',choices:['Get $1 million, but a random stranger dies','Walk away with nothing']},
@@ -30,5 +29,5 @@ export const defaults:Content={
 export function validContent(v:any):v is Content {
  const str=(x:unknown,n:number)=>typeof x==='string'&&x.length<=n;
  const img=(x:unknown)=>x===undefined||x===''||(typeof x==='string'&&(x==='/assets/kaneki.jpg'||/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x))&&x.length<=900000);
- return !!v&&Array.isArray(v.stories)&&v.stories.length>0&&v.stories.length<=25&&v.stories.every((s:any)=>s&&str(s.year,60)&&str(s.title,120)&&str(s.text,1500)&&img(s.image))&&Array.isArray(v.room)&&v.room.length===5&&v.room.every((s:any)=>s&&str(s.label,80)&&str(s.title,180)&&str(s.quip,300)&&(s.detail===undefined||str(s.detail,300))&&img(s.image))&&Array.isArray(v.polls)&&v.polls.length>0&&v.polls.length<=25&&new Set(v.polls.map((p:any)=>p?.id)).size===v.polls.length&&v.polls.every((p:any)=>p&&/^[a-z0-9-]{1,70}$/.test(p.id)&&Array.isArray(p.choices)&&p.choices.length===2&&p.choices.every((x:any)=>str(x,250)&&x.trim()));
+ return !!v&&Array.isArray(v.stories)&&v.stories.length>0&&v.stories.length<=25&&v.stories.every((s:any)=>s&&str(s.year,60)&&str(s.title,120)&&str(s.text,1500)&&img(s.image))&&Array.isArray(v.room)&&(v.room.length===4||v.room.length===5)&&v.room.every((s:any)=>s&&str(s.label,80)&&str(s.title,180)&&str(s.quip,300)&&(s.detail===undefined||str(s.detail,300))&&img(s.image))&&Array.isArray(v.polls)&&v.polls.length>0&&v.polls.length<=25&&new Set(v.polls.map((p:any)=>p?.id)).size===v.polls.length&&v.polls.every((p:any)=>p&&/^[a-z0-9-]{1,70}$/.test(p.id)&&Array.isArray(p.choices)&&p.choices.length===2&&p.choices.every((x:any)=>str(x,250)&&x.trim()));
 }

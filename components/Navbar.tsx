@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import styles from '../styles/Home.module.scss';
-const links=[['My Room','#sidequests'],['Story','#story'],['Would You Rather','#playground'],['Arcade','#arcade'],['Death Note','#notebook'],['Projects','#projects']];
+const links=[['Interests','#sidequests'],['Story','#story'],['Arcade','#arcade'],['Death Note','#notebook'],['Projects','#projects']];
 export default function Navbar(){
  const [open,setOpen]=useState(false);
  useEffect(()=>{if(!open)return;const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false);};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape);},[open]);

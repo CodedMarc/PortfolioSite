@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Choice, PollResult } from '../lib/polls';
 import {Poll} from '../lib/content';
-import Scenery from './Scenery';
 
-import styles from '../styles/Playground.module.scss';
+
+import styles from '../styles/Arcade.module.scss';
 
 const key = (id: string) => 'codedmarc:poll:' + id;
 function read(id:string): Choice | null {
@@ -52,30 +52,14 @@ export default function WouldYouRather({polls}:{polls:Poll[]}) {
   const total=result?.counts?result.counts[0]+result.counts[1]:0;
   const first=total&&result?.counts?Math.round(result.counts[0]*100/total):0;
   const voted=selected!==undefined;
-  return (
-    <section className={styles.world+' '+styles.arcade} id="playground" aria-labelledby="poll-title">
-      <Scenery scene="arcade" />
-      <div className={styles.section}>
-        <h2 className={styles.heading} id="poll-title">Would you rather?</h2>
-        <div className={styles.poll}>
-          <div className={styles.dialogueTop}><span>Question</span><span>{index+1} / {polls.length}</span></div>
-          <div className={styles.options}>{poll.choices.map((label,i)=>{
-            const percent=i===0?first:100-first;
-            return <button key={poll.id+i} type="button" aria-pressed={selected===i} disabled={voted} className={styles.option+' '+(selected===i?styles.selected:'')} onClick={()=>vote(i as Choice)}>
-              {total>0&&<span className={styles.fill} style={{width:percent+'%'}}/>}
-              <span className={styles.optionLabel}><span className={styles.optionKey}>{i===0?'A':'B'}</span>{label}</span>
-              {(total>0||selected===i)&&<strong>{total>0?percent+'%':''}{selected===i?' ✓':''}</strong>}
-            </button>;
-          })}</div>
-          <div className={styles.pollStatus} role="status">{voted?(total>0?total+(total===1?' vote':' votes')+' · Your choice is saved':'Choice locked in on this device.'):''}</div>
-          <div className={styles.controls}>
-            <button type="button" disabled={index===0} onClick={()=>setIndex(index-1)}>← Previous</button>
-            <button type="button" className={styles.primary} onClick={()=>setIndex((index+1)%polls.length)}>{index===polls.length-1?'First question ↻':'Next question →'}</button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  );
+  return <div className={styles.versus}>
+    <div className={styles.versusTop}><span>Question {index+1} of {polls.length}</span><div>{polls.map((p,i)=><button key={p.id} aria-label={'Question '+(i+1)} aria-current={i===index?'step':undefined} onClick={()=>setIndex(i)}/>)}</div></div>
+    <div className={styles.versusBoard} key={poll.id}>
+      {poll.choices.map((label,i)=>{const percent=i===0?first:100-first;return <button type="button" key={i} aria-pressed={selected===i} disabled={voted} className={styles.versusChoice} data-selected={selected===i} onClick={()=>vote(i as Choice)}>
+       <span className={styles.choiceLetter}>{i===0?'A':'B'}</span><strong>{label}</strong>{total>0&&<div className={styles.voteResult}><span>{percent}%</span><i style={{width:percent+'%'}}/></div>}{voted&&selected===i&&<small>Your choice ✓</small>}
+      </button>;})}
+      <span className={styles.or}>OR</span>
+    </div>
+    <div className={styles.versusBottom}><button type="button" disabled={index===0} onClick={()=>setIndex(index-1)}>← Previous</button><span role="status">{voted?(total>0?total+' '+(total===1?'vote':'votes'):'Choice saved on this device'):''}</span><button type="button" onClick={()=>setIndex((index+1)%polls.length)}>{index===polls.length-1?'Start again ↻':'Next →'}</button></div>
+  </div>;
 }
-

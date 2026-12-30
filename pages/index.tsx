@@ -4,7 +4,6 @@ import {defaults,Content,validContent} from '../lib/content';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import StoryMode from '../components/StoryMode';
-import WouldYouRather from '../components/WouldYouRather';
 import Projects from '../components/Projects';
 import SideQuests from '../components/SideQuests';
 import Bugs from '../components/Bugs';
@@ -19,8 +18,7 @@ const Home: NextPage = () => {const [content,setContent]=useState<Content>(defau
       <div id="hero-world"><Hero /><Bugs /></div>
       <SideQuests room={content.room}/>
       <StoryMode stories={content.stories}/>
-      <WouldYouRather polls={content.polls}/>
-      <Arcade />
+      <Arcade polls={content.polls}/>
       <Guestbook />
       <Projects />
     </main>
