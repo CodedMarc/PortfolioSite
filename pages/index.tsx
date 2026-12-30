@@ -9,6 +9,7 @@ import Projects from '../components/Projects';
 import SideQuests from '../components/SideQuests';
 import Bugs from '../components/Bugs';
 import Guestbook from '../components/Guestbook';
+import Arcade from '../components/Arcade';
 import styles from '../styles/Playground.module.scss';
 
 const Home: NextPage = () => {const [content,setContent]=useState<Content>(defaults);useEffect(()=>{fetch("/api/content").then(r=>r.json()).then(v=>{if(validContent(v))setContent(v);}).catch(()=>{});},[]);return (
@@ -19,6 +20,7 @@ const Home: NextPage = () => {const [content,setContent]=useState<Content>(defau
       <SideQuests room={content.room}/>
       <StoryMode stories={content.stories}/>
       <WouldYouRather polls={content.polls}/>
+      <Arcade />
       <Guestbook />
       <Projects />
     </main>

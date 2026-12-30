@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Choice, PollResult } from '../lib/polls';
 import {Poll} from '../lib/content';
 import Scenery from './Scenery';
-import PixelChallenge from './PixelChallenge';
+
 import styles from '../styles/Playground.module.scss';
 
 const key = (id: string) => 'codedmarc:poll:' + id;
@@ -58,7 +58,7 @@ export default function WouldYouRather({polls}:{polls:Poll[]}) {
       <div className={styles.section}>
         <h2 className={styles.heading} id="poll-title">Would you rather?</h2>
         <div className={styles.poll}>
-          <div className={styles.dialogueTop}><span>Choose your path</span><span>{index+1} / {polls.length}</span></div>
+          <div className={styles.dialogueTop}><span>Question</span><span>{index+1} / {polls.length}</span></div>
           <div className={styles.options}>{poll.choices.map((label,i)=>{
             const percent=i===0?first:100-first;
             return <button key={poll.id+i} type="button" aria-pressed={selected===i} disabled={voted} className={styles.option+' '+(selected===i?styles.selected:'')} onClick={()=>vote(i as Choice)}>
@@ -73,7 +73,7 @@ export default function WouldYouRather({polls}:{polls:Poll[]}) {
             <button type="button" className={styles.primary} onClick={()=>setIndex((index+1)%polls.length)}>{index===polls.length-1?'First question ↻':'Next question →'}</button>
           </div>
         </div>
-        <PixelChallenge />
+
       </div>
     </section>
   );

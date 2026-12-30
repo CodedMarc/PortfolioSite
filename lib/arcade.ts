@@ -1,0 +1,4 @@
+export type Card={rank:string;suit:string};
+export function deck(random=Math.random):Card[]{const cards=['♠','♥','♣','♦'].flatMap(suit=>['A','2','3','4','5','6','7','8','9','10','J','Q','K'].map(rank=>({rank,suit})));for(let i=cards.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}return cards;}
+export function handValue(hand:Card[]){let total=0,aces=0;for(const card of hand){if(card.rank==='A'){total+=11;aces++;}else total+=['J','Q','K'].includes(card.rank)?10:Number(card.rank);}while(total>21&&aces){total-=10;aces--;}return total;}
+export function payout(player:Card[],dealer:Card[],stake:number){const p=handValue(player),d=handValue(dealer),pn=p===21&&player.length===2,dn=d===21&&dealer.length===2;if(p>21)return 0;if(pn&&dn)return stake;if(pn)return stake*2.5;if(dn)return 0;if(d>21||p>d)return stake*2;if(p===d)return stake;return 0;}

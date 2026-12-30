@@ -4,23 +4,28 @@ export type Poll={id:string,choices:[string,string]};
 export type Content={stories:Story[],room:Interest[],polls:Poll[]};
 export const defaults:Content={
  stories:[
- {year:'Travel',title:'Japan',text:'A chapter from my life outside of code. Photos from my trip are coming soon.'},
+ {year:'Travel',title:'Japan',text:'A chapter from my life outside of code.'},
  {year:'2014',title:'It started with Minecraft',text:'I started building server plugins for fun and discovered how much I loved making things.'},
  {year:'2019',title:'Choosing my path',text:'I taught myself to code and pursued full stack software engineering.'},
  {year:'Today',title:'Still leveling up',text:'Building software, exploring new places, and looking for the next interesting problem.'}],
  room:[
  {label:'Last movie watched',title:'Dune 3',quip:'Mentally still on Arrakis.'},
- {label:'Currently playing',title:'GTA VI',quip:'The side missions are becoming the main missions.'},
- {label:'My teams',title:'Warriors · Spurs',detail:'NFL: Dallas Cowboys · Buffalo Bills',quip:'I have chosen suffering in multiple time zones.'},
+ {label:'Currently playing',title:'GTA VI',quip:''},
+ {label:'My teams',title:'Warriors · Spurs',detail:'NFL: Dallas Cowboys · Buffalo Bills',quip:''},
  {label:'Favorite anime',title:'Death Note · Tokyo Ghoul · Solo Leveling',quip:'A perfectly normal collection of protagonists.',image:'/assets/kaneki.jpg'},
- {label:'In rotation',title:'She Knows About Me — Roy Woods',quip:'The track belongs on the late-night playlist.'}],
+ {label:'In rotation',title:'She Knows About Me — Roy Woods',quip:'A 2016 throwback.'}],
  polls:[
- {id:'million-v2',choices:['Get $1 million, but a random stranger dies','Get $0 and watch a stranger become a millionaire']},
- {id:'pigeon-v2',choices:['Be followed by a pigeon that knows your secrets','Have a goose as your legal representative']},
- {id:'time-v2',choices:['Know the exact date the universe ends','Know the exact date everyone forgets you']},
- {id:'immortal-v2',choices:['Live forever, but never sleep','Sleep for 100 years and wake up with $10']},
- {id:'party-v2',choices:['Every thought appears on a billboard','Your entire search history plays at your wedding']},
- {id:'snail-v2',choices:['Get $10 million, but an immortal snail is hunting you','Be broke, but the snail pays your rent forever']}]
+ {id:'song-movies-v3',choices:['One song for the rest of your life','Ten movies for the rest of your life']},
+ {id:'million-v3',choices:['Get $1 million, but a random stranger dies','Walk away with nothing']},
+ {id:'party-v3',choices:['Host the perfect house party','Go on a spontaneous trip with your friends']},
+ {id:'search-v3',choices:['Your search history appears on a billboard','Your group chat is read aloud at a family dinner']},
+ {id:'memory-v3',choices:['Relive your favorite day exactly once','See a random day from your future']},
+ {id:'snail-v3',choices:['Get $10 million, but an immortal snail follows you forever','Live normally, but every snail you meet knows your name']},
+ {id:'food-v3',choices:['Never eat your favorite food again','Eat only your favorite food for a year']},
+ {id:'truth-v3',choices:['Hear every thought people have about you','Never know what anyone thinks of you']},
+ {id:'travel-v3',choices:['Free flights for life','Free meals for life']},
+ {id:'ghost-v3',choices:['Have a ghost that narrates your life','Have a pigeon that loudly announces your bad decisions']}]
+
 };
 export function validContent(v:any):v is Content {
  const str=(x:unknown,n:number)=>typeof x==='string'&&x.length<=n;
