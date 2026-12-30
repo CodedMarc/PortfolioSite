@@ -37,16 +37,15 @@ export default function WouldYouRather() {
   }
   return (
     <section className={styles.section} id="playground" aria-labelledby="poll-title">
-      <div className={styles.kicker}>THE PLAYGROUND</div>
       <h2 className={styles.heading} id="poll-title">Would you rather?</h2>
       <div className={styles.poll}>
-        <div className={styles.dialogueTop}><span>Choose your path</span><span>Question {index + 1} / {polls.length}</span></div>
+        <div className={styles.dialogueTop}><span>Pick your curse</span><span>Question {index + 1} / {polls.length}</span></div>
         <div className={styles.options}>
           {poll.choices.map((label, i) => {
             const percent = i === 0 ? first : 100 - first;
             return <button key={i} type="button" disabled={busy || voted || !result} className={styles.option + ' ' + (result?.choice === i ? styles.selected : '')} onClick={() => vote(i as Choice)}>
               {voted && <span className={styles.fill} style={{ width: percent + '%' }} />}
-              <span className={styles.optionLabel}><span className={styles.optionKey}>{i === 0 ? 'A' : 'B'}</span>{label}</span>
+              <span className={styles.optionLabel}><span className={styles.optionKey}>{i === 0 ? '◈ A' : '◈ B'}</span>{label}</span>
               {voted && <strong>{percent}%{result?.choice === i ? ' ✓' : ''}</strong>}
             </button>;
           })}
