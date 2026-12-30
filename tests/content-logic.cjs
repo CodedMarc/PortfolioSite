@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const ts=require('typescript'),fs=require('node:fs');
+const exportsObject={};
+new Function('exports',ts.transpile(fs.readFileSync('lib/content.ts','utf8'),{module:ts.ModuleKind.CommonJS}))(exportsObject);
+const {storyCategory,defaults,validContent}=exportsObject;
+assert.equal(validContent(defaults),true);
+assert.deepEqual(defaults.stories.map(storyCategory),['Travel','Career','Career','Life']);
+assert.equal(defaults.room[0].label,'Favorite anime');
+assert.equal(defaults.room.find(x=>x.title==='GTA VI').quip,'Locked in with Lucia');
+const legacy={...defaults,stories:defaults.stories.map(({category,...story})=>story)};
+assert.equal(validContent(legacy),true);
+assert.deepEqual(legacy.stories.map(storyCategory),['Travel','Career','Career','Life']);
+assert.equal(storyCategory({...legacy.stories[0],category:'Life'}),'Life');
+assert.equal(validContent({...defaults,stories:[{...defaults.stories[0],category:'Other'}]}),false);
+console.log('PASS: defaults, legacy story classification, category overrides, validation and interest order.');

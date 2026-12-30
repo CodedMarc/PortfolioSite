@@ -3,8 +3,7 @@
 * {
   padding: 0;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: $heading3;
 }
 
 // Native document scrolling
@@ -51,8 +50,8 @@ a {
   background-image: url('../public/assets/pixelbg.gif');
   background-size: cover;
   background-position: center;
-  position: absolute;
-  background-position: center;
+  position: fixed;
+  z-index: -1;
   background-repeat: no-repeat;
   image-rendering: pixelated;
   background-size: cover;
@@ -119,4 +118,4 @@ a {
 
 
 
-#hero-world {position:relative;overflow:hidden;}
+#hero-world {position:relative;isolation:isolate;clip-path:inset(0);overflow:hidden;}
