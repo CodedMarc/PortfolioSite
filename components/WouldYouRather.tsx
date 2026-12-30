@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Choice, polls, PollResult } from '../lib/polls';
 import Scenery from './Scenery';
+import PixelChallenge from './PixelChallenge';
 import styles from '../styles/Playground.module.scss';
 
 const key = (id: string) => 'codedmarc:poll:' + id;
@@ -71,7 +72,9 @@ export default function WouldYouRather() {
             <button type="button" className={styles.primary} onClick={()=>setIndex((index+1)%polls.length)}>{index===polls.length-1?'First question ↻':'Next question →'}</button>
           </div>
         </div>
+        <PixelChallenge />
       </div>
     </section>
   );
 }
+

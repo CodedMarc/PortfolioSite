@@ -62,9 +62,10 @@ export default function StoryMode() {
           </div>
         </div>
       </div>
-      <a className={styles.skip} href="#projects">Explore projects ↓</a>
+      <a className={styles.skip} href="#playground">Enter the arcade ↓</a>
       </div>
     </section>
   );
 }
+
 

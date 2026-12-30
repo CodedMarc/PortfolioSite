@@ -6,25 +6,25 @@ import WouldYouRather from '../components/WouldYouRather';
 import Projects from '../components/Projects';
 import SideQuests from '../components/SideQuests';
 import Bugs from '../components/Bugs';
-import PixelChallenge from '../components/PixelChallenge';
+import Guestbook from '../components/Guestbook';
 import styles from '../styles/Playground.module.scss';
 
 const Home: NextPage = () => (
   <div id="index">
     <Navbar />
     <main>
-      <Hero />
+      <div style={{position:"relative"}}><Hero /><Bugs /></div>
       <StoryMode />
-      <Projects />
       <WouldYouRather />
-      <PixelChallenge />
       <SideQuests />
+      <Guestbook />
+      <Projects />
     </main>
-    <Bugs />
     <footer className={styles.footer}>
       <span>© {new Date().getFullYear()} CodedMarc</span>
     </footer>
   </div>
 );
 export default Home;
+
 

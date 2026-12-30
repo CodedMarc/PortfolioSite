@@ -172,4 +172,8 @@
     justify-content: center;
 
   }
-}
+}.siteNav {position:fixed;z-index:10;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:.65rem;min-height:64px;padding:0 9%;box-sizing:border-box;pointer-events:none;}
+.siteNav>*{pointer-events:auto;}
+.siteNav .NavTitle{color:$yellow;line-height:1;font-weight:800;white-space:nowrap;}
+@media(max-width:660px){.siteNav{padding:0 .75rem;min-height:58px;}.siteNav .NavTitle{font-size:clamp(1.4rem,5.5vw,2rem);letter-spacing:2px;text-underline-offset:5px;}}
+@media(max-width:360px){.siteNav .NavTitle{font-size:1.25rem;letter-spacing:1px;}}

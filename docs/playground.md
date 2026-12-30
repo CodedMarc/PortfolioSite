@@ -1,19 +1,16 @@
 # Portfolio playground
-
-The existing hero and background are preserved. Projects and Contact are no longer rendered; their old components remain for future reuse.
-
-## Voting setup
-
-Create a Redis database with an Upstash-compatible REST endpoint. Configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in the server-side environment (including preview and production deployments). Use separate databases for preview and production if you want independent votes. Do not use NEXT_PUBLIC variables or commit credentials.
-
-Use Node.js 18+ with native fetch. Install dependencies with npm ci, start with npm run dev, and open localhost:3000. Run npm run build before deploying. The site can render without credentials, but voting clearly reports unavailable instead of fabricating totals. API routes require a hosting runtime supporting Next.js server functions, not a static export.
-
-Each browser gets a random first-party HTTP-only cookie lasting one year, used for one vote per question. Redis updates the vote and counter atomically, including simultaneous retries. Votes are not linked to an account; clearing cookies or switching browsers can permit another vote. This is a casual poll, not an election-quality anti-abuse mechanism. Question IDs should be versioned if answer text changes materially.
-
-## Manual checks
-
-- Scroll gradually on phone and desktop; arrow keys and Space retain native behavior.
-- Open Story Mode, reveal, navigate chapters, replay, skip; check reduced-motion preference.
-- With Redis configured, choose an answer, reload, confirm the same result; use a second private browser to vote on the other answer and check shared percentages. Try the same poll again; only the original vote counts.
-- Without Redis, verify an honest unavailable/retry state.
-- Play Pixel Memory until an incorrect answer and restart.
+Netlify Database (Postgres) persists votes and public guestbook messages. The
+`@netlify/database` dependency and migration under netlify/database/migrations
+are intended to provision the database during deployment. Netlify Database
+requires an eligible plan; no manual Redis credentials are required.
+For local integration tests, start a local Postgres or Netlify Dev, apply
+the migration, and set NETLIFY_DB_URL privately. Do not commit connection strings.
+Each browser is assigned an HTTP-only random cookie; a poll has a unique
+constraint on (poll_id, visitor), and vote counts are calculated from real rows.
+Clearing cookies permits another vote, so this is casual polling, not identity
+verification. Guestbook entries are public plain text, with length limits,
+no links and a five-minute per-browser write bucket. Site owners can moderate
+entries in the Netlify database interface. No fake votes or notes are seeded.
+The anime screenshot is from Tokyo Ghoul season 1 episode 12, linked in the
+interface to its source. The website radio plays an original instrumental;
+the Roy Woods song is linked externally rather than hosted on the site.
