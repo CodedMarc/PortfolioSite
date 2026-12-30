@@ -1,71 +1,14 @@
-import { useEffect, useState } from 'react';
+import {useState} from 'react';
+import {Story} from '../lib/content';
 import Scenery from './Scenery';
 import styles from '../styles/Playground.module.scss';
-
-const chapters = [
-  { year: '2014', title: 'The first adventure', text: 'My journey started with Minecraft. I was building server plugins for fun, and learning that I could make the games I loved do something new.' },
-  { year: '2019', title: 'Choosing my path', text: 'After exploring iOS development and teaching myself to code, I decided to pursue software engineering and specialize in full stack web development.' },
-  { year: 'Next chapter', title: 'Building with others', text: 'At Codesmith, I built full stack applications, helped launch an open source product, and worked alongside talented engineers.' },
-  { year: 'Professional journey', title: 'Five years of engineering', text: 'I have spent five years as a software engineer at AT&T, building experience as a full stack engineer and solving real-world problems.' },
-  { year: 'Today', title: 'Still leveling up', text: 'From contributing to open source and mentoring engineers to building new products, I am always looking for the next interesting problem to solve.' },
-];
-
-export default function StoryMode() {
-  const [chapter, setChapter] = useState(0);
-  const [visible, setVisible] = useState(0);
-  const [started, setStarted] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const current = chapters[chapter];
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(media.matches);
-    update();
-    media.addEventListener('change', update);
-    const section = document.getElementById('story');
-    if (!section || !('IntersectionObserver' in window)) { setStarted(true); return () => media.removeEventListener('change', update); }
-    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setStarted(true); observer.disconnect(); } }, { threshold: 0.15 });
-    observer.observe(section);
-    return () => { observer.disconnect(); media.removeEventListener('change', update); };
-  }, []);
-  useEffect(() => {
-    if (!started || reduced || visible >= current.text.length) return;
-    const timer = window.setTimeout(() => setVisible(v => v + 1), 21);
-    return () => window.clearTimeout(timer);
-  }, [started, reduced, visible, current.text]);
-  const complete = reduced || visible >= current.text.length;
-  function go(index: number) {
-    setChapter(index);
-    setVisible(0);
-    setStarted(true);
-  }
-  function advance() {
-    if (!complete) { setVisible(current.text.length); setStarted(true); }
-    else go((chapter + 1) % chapters.length);
-  }
-  return (
-    <section id="story" className={styles.world + " " + styles.cave} aria-labelledby="story-title">
-      <Scenery scene="cave" />
-      <div className={styles.section}>
-      <h2 id="story-title" className={styles.heading}>Story Mode</h2>
-      <div className={styles.storyGrid}>
-        <div className={styles.dialogue}>
-          <div className={styles.dialogueTop}><span>{current.year}</span><span>{chapter + 1} / {chapters.length}</span></div>
-          <h3>{current.title}</h3>
-          <p className={styles.storyText} aria-hidden="true">{reduced ? current.text : current.text.slice(0, visible)}{!complete && <span className={styles.cursor}>▌</span>}</p>
-          <p className={styles.srOnly} aria-live="polite">{current.text}</p>
-          <div className={styles.controls}>
-            <button type="button" disabled={chapter === 0} onClick={() => go(chapter - 1)}>← Back</button>
-            <button type="button" className={styles.primary} onClick={advance}>{!complete ? 'Reveal text' : chapter === chapters.length - 1 ? 'Replay ↻' : 'Continue ▸'}</button>
-          </div>
-          <div className={styles.chapters} aria-label="Story chapters">
-            {chapters.map((item, index) => <button key={item.title} aria-label={item.title} aria-current={chapter === index ? 'step' : undefined} className={chapter === index ? styles.activeChapter : ''} onClick={() => go(index)} />)}
-          </div>
-        </div>
-      </div>
-      <a className={styles.skip} href="#playground">Enter the arcade ↓</a>
-      </div>
-    </section>
-  );
+export default function StoryMode({stories}:{stories:Story[]}){
+ const [index,setIndex]=useState(0), n=Math.min(index,stories.length-1),s=stories[n];
+ return <section id="story" className={styles.world+' '+styles.cave} aria-labelledby="story-title"><Scenery scene="cave"/><div className={styles.section}>
+ <h2 id="story-title" className={styles.heading}>Story Mode</h2><div className={styles.memoryJournal}>
+ <div className={styles.photoFrame}>{s.image?<img src={s.image} alt={s.title}/>:<div className={styles.photoPlaceholder}><span>▧</span><p>Photos coming soon</p></div>}</div>
+ <div className={styles.dialogue}><div className={styles.dialogueTop}><span>{s.year}</span><span>{n+1} / {stories.length}</span></div><h3>{s.title}</h3><p className={styles.storyText}>{s.text}</p>
+ <div className={styles.controls}><button disabled={n===0} onClick={()=>setIndex(n-1)}>← Back</button><button className={styles.primary} onClick={()=>setIndex((n+1)%stories.length)}>Next memory →</button></div></div></div>
+ <div className={styles.chapters}>{stories.map((x,i)=><button key={i} aria-label={x.title} aria-current={i===n?'step':undefined} className={i===n?styles.activeChapter:''} onClick={()=>setIndex(i)}/>)}</div>
+ </div></section>;
 }
-
-

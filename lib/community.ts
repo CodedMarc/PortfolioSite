@@ -1,19 +1,18 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { randomUUID } from 'crypto';
 // Use Supabase's HTTPS Data API from Netlify's serverless runtime. The
-// publishable key grants only the tightly scoped RPCs; the separate private
-// backend token is required by Postgres and never sent to the browser.
-export async function communityRpc<T>(name: 'portfolio_poll' | 'portfolio_guestbook', args: Record<string, unknown>): Promise<T> {
+// publishable key grants narrowly scoped anonymous RPCs. Admin mutations
+// additionally require a verified Supabase Auth access token.
+export async function communityRpc<T>(name: 'portfolio_poll' | 'portfolio_guestbook' | 'portfolio_content' | 'portfolio_admin', args: Record<string, unknown>, accessToken?:string): Promise<T> {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;
-  const token = process.env.PORTFOLIO_BACKEND_TOKEN;
-  if (!url || !key || !token) throw new Error('Community storage not configured');
+  if (!url || !key) throw new Error('Community storage not configured');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
     const response = await fetch(url.replace(/\/$/, '')+'/rest/v1/rpc/'+name, {
-      method: 'POST', headers: {'Content-Type':'application/json', apikey:key},
-      body: JSON.stringify({...args, p_token:token}), signal:controller.signal
+      method: 'POST', headers: {'Content-Type':'application/json', apikey:key,...(accessToken?{Authorization:'Bearer '+accessToken}:{})},
+      body: JSON.stringify({...args, p_token:null}), signal:controller.signal
     });
     if (!response.ok) throw new Error('Community storage request failed: '+response.status);
     return await response.json() as T;

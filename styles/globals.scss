@@ -46,20 +46,19 @@ a {
   overflow-x: clip;
 }
 
-#index::before {
+#hero-world::before {
   content: "";
   background-image: url('../public/assets/pixelbg.gif');
   background-size: cover;
   background-position: center;
-  position: fixed;
+  position: absolute;
   background-position: center;
   background-repeat: no-repeat;
   image-rendering: pixelated;
   background-size: cover;
-  top: 0;
+  inset: 0;
   width: 100%;
-  min-height: 100vh;
-  min-height: -webkit-fill-available;
+  height: 100%;
   opacity: 0.2;
   pointer-events: none;
 }
@@ -111,7 +110,7 @@ a {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  #index::before { background-image: none; }
+  #hero-world::before { background-image: none; }
   #index *, #index *::before, #index *::after {
     animation: none !important;
     transition: none !important;
@@ -119,3 +118,5 @@ a {
 }
 
 
+
+#hero-world {position:relative;overflow:hidden;}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Choice, polls, PollResult } from '../lib/polls';
+import { Choice, PollResult } from '../lib/polls';
+import {Poll} from '../lib/content';
 import Scenery from './Scenery';
 import PixelChallenge from './PixelChallenge';
 import styles from '../styles/Playground.module.scss';
@@ -11,13 +12,13 @@ function read(id:string): Choice | null {
 function persist(id:string,choice:Choice) { try { localStorage.setItem(key(id),String(choice)); } catch {} }
 function valid(data:PollResult) { return (data.choice===0||data.choice===1) && Array.isArray(data.counts) && data.counts.length===2 && data.counts.every(n=>Number.isSafeInteger(n)&&n>=0) && data.counts[data.choice]>0; }
 
-export default function WouldYouRather() {
+export default function WouldYouRather({polls}:{polls:Poll[]}) {
   const [index,setIndex]=useState(0);
   const [choices,setChoices]=useState<Record<string,Choice>>({});
   const [results,setResults]=useState<Record<string,PollResult>>({});
   const pending=useRef(new Set<string>());
   const currentChoices=useRef<Record<string,Choice>>({});
-  const poll=polls[index];
+  const poll=polls[Math.min(index,polls.length-1)];
   const remember=useCallback((id:string,choice:Choice)=>{
     currentChoices.current[id]=choice;persist(id,choice);setChoices(previous=>({...previous,[id]:choice}));
   },[]);
@@ -66,7 +67,7 @@ export default function WouldYouRather() {
               {(total>0||selected===i)&&<strong>{total>0?percent+'%':''}{selected===i?' ✓':''}</strong>}
             </button>;
           })}</div>
-          <div className={styles.pollStatus} role="status">{voted?(total>0?total+(total===1?' vote':' votes')+' · Your choice is saved':'Choice locked in on this device.'):'Choose wisely. Or don’t.'}</div>
+          <div className={styles.pollStatus} role="status">{voted?(total>0?total+(total===1?' vote':' votes')+' · Your choice is saved':'Choice locked in on this device.'):''}</div>
           <div className={styles.controls}>
             <button type="button" disabled={index===0} onClick={()=>setIndex(index-1)}>← Previous</button>
             <button type="button" className={styles.primary} onClick={()=>setIndex((index+1)%polls.length)}>{index===polls.length-1?'First question ↻':'Next question →'}</button>
