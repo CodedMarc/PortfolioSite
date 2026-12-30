@@ -20,10 +20,10 @@ const Hero = () => {
             <Image unoptimized={true} priority layout='responsive' quality={100} width={400} height={400}src={pixelme} alt='Pixel Portrait of Marc Doran' />
           </div>
         </div>
-          <div className={styles.scrollDown}>
+          <a href="#story" className={styles.scrollDown} aria-label="Scroll down to Story Mode">
             <p>scroll down</p>
             <TriangleDownIcon />
-          </div>
+          </a>
       </div>
   )
 }
