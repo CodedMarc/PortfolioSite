@@ -22,14 +22,14 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse){
  const action=req.method==='GET'?'read':req.body?.action;
  try{
  if(action==='logout'){session(res,'',0);return res.json({ok:true});}
- if(action==='login'||action==='signup'){
+ if(action==='signup')return res.status(403).json({error:'Registration is disabled.'});
+ if(action==='login'){
   const address=typeof req.body?.email==='string'?req.body.email.trim().toLowerCase():'';
   const password=req.body?.password;
   if(!email()||address!==email()||typeof password!=='string'||password.length<12||password.length>128)return res.status(401).json({error:'Invalid credentials or password must be 12+ characters.'});
-  const response=await auth(action==='login'?'token?grant_type=password':'signup',{email:address,password});
+  const response=await auth('token?grant_type=password',{email:address,password});
   const data=await response.json();
   if(!response.ok)return res.status(401).json({error:'Could not authenticate. Confirm your email or check your password.'});
-  if(action==='signup'&&!data.access_token)return res.json({confirm:true});
   const user=data.user;if(user?.email?.toLowerCase()!==email()||!user.email_confirmed_at||!data.access_token)return res.status(401).json({error:'Confirm the admin email first.'});
   session(res,data.access_token,Math.min(data.expires_in||3600,3600));return res.json({ok:true});
  }

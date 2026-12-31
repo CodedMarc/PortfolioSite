@@ -17,8 +17,8 @@ the Next.js site. The Tokyo Ghoul episode 12 still is linked to its source in
 the interface; the Roy Woods song is linked externally, not hosted here.
 
 ## Admin
-Open /admin, choose Create account, and use the configured administrator email.
-Verify your email and sign in with your own password. All content mutations
+Open /admin and sign in using the existing verified administrator email and password.
+Public admin registration is disabled in the UI and API. The sole authorized account is provisioned through Supabase Auth; account recovery is handled by the project administrator. Other accounts, even if authenticated, cannot access admin RPCs. All content mutations
 require a verified Supabase Auth session matching PORTFOLIO_ADMIN_EMAIL.
 Images are limited to 650 KB each (JPEG/PNG/WebP); keep the combined upload small.
 Published edits replace the content document; public pages use the last saved
